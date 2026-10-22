@@ -1,10 +1,11 @@
-import * as functions from 'firebase-functions';
+import * as functions from 'firebase-functions/v1';
 import * as admin from 'firebase-admin';
-import { Timestamp } from 'firebase-admin/firestore';
+import { Timestamp, getFirestore } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
 
 // 初始化 Firebase Admin SDK
 admin.initializeApp();
-const db = admin.firestore();
+const db = getFirestore();
 
 // ==================== 支出相關觸發器 ====================
 
@@ -419,7 +420,7 @@ export const syncAllUsersPhotoURL = functions.https.onCall(async (data, context)
   }
 
   try {
-    const auth = admin.auth();
+    const auth = getAuth();
     const usersSnapshot = await db.collection('users').get();
 
     let updated = 0;
@@ -474,7 +475,7 @@ export const dailySyncUsersPhotoURL = functions.pubsub
   .timeZone('UTC')
   .onRun(async (context) => {
     try {
-      const auth = admin.auth();
+      const auth = getAuth();
       const usersSnapshot = await db.collection('users').get();
 
       let updated = 0;
